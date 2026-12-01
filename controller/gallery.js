@@ -142,20 +142,22 @@ class Gallery {
     }
   }
 
-  async removeSubImage({admin_id,_id,sub_image}){
+  async removeSubImage({ admin_id, _id, sub_image }) {
     try {
+      console.log({ admin_id, _id, sub_image })
       const result = await Gallery_.findOneAndUpdate(
         { admin_id: admin_id, _id: _id },
         {
           $pull:
           {
             sub_image: sub_image,
-  
-  
+
+
           }
         },
         { new: true }
       );
+      console.log("result", result)
       return result;
     }
     catch (error) {

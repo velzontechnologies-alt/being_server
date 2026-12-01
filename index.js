@@ -24,39 +24,36 @@ const Event = require('./router/event');
 const Gallery = require('./router/gallery');
 const User = require('./router/user');
 const Program = require('./router/program');
-const Form =require('./router/form')
-const Review =require('./router/review')
+const Form = require('./router/form')
+const Review = require('./router/review')
 
 
 
 // Routes
 app.use('/admin', Admin);
-app.use('/gallery',Gallery);
+app.use('/gallery', Gallery);
 app.use('/event', Event);
 app.use('/program', Program);
 app.use('/user', User);
-app.use('/form',Form)
-app.use('/review',Review)
+app.use('/form', Form)
+app.use('/review', Review)
 
 // ✅ Root route
 app.get("/", (req, res) => {
-console.log("server on")
-  res.send("being & beyond server running ✅");
+    console.log("server on")
+    res.send("being & beyond server running ✅");
 });
 
 
-app.listen(port, () => {
-            console.log(`SERVER STARTED 💐 PORT ${port}`);
-        });
-// MongoDB + Server Init
 mongoose
     .connect(process.env.MYDB_CONNECTION)
     .then(() => {
         console.log("Connected to MongoDB 💐");
 
-        
+        app.listen(port, () => {
+            console.log(`SERVER STARTED 💐 PORT ${port}`);
+        });
     })
     .catch((error) => {
-        console.error("Error connecting to MongoDB:", error);
+        console.error("Error connecting to MongoDB:", error.message);
     });
-
